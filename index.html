@@ -1,80 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050706">
-  <meta name="description" content="JARVIS — Pack AI ecosystem command interface.">
-  <title>JARVIS — Pack AI Command</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/jarvis.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050706">
+<meta name="description" content="JARVIS — the Pack AI intelligence interface.">
+<title>JARVIS — Pack AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/jarvis.css">
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <div class="app-shell">
-    <aside class="rail">
-      <a class="brand" href="#" aria-label="JARVIS home"><span class="brand-mark">J</span><span>JARVIS</span></a>
-      <div class="rail-label">WORKSPACE</div>
-      <nav class="nav">
-        <button class="nav-item active" data-view="overview"><span class="nav-icon">◈</span><span>Overview</span></button>
-        <button class="nav-item" data-view="systems"><span class="nav-icon">⌘</span><span>Systems</span></button>
-        <button class="nav-item" data-view="devices"><span class="nav-icon">▣</span><span>Devices</span></button>
-        <button class="nav-item" data-view="activity"><span class="nav-icon">≋</span><span>Activity</span></button>
-      </nav>
-      <div class="rail-bottom">
-        <div class="connection-card"><span class="status-dot muted" id="connection-dot"></span><div><b id="connection-label">Gateway offline</b><small id="connection-sub">Waiting for Pack AI</small></div></div>
-        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+<main class="jarvis-screen" id="jarvis-screen">
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="JARVIS home"><span class="mark">J</span><span>JARVIS</span></a>
+    <div class="top-center"><i class="connection-light" id="connection-dot"></i><span id="connection-label">INITIALISING</span></div>
+    <button class="personality" id="mode-toggle" type="button" aria-pressed="false"><span class="personality-label" id="mode-name">APPROVAL</span><span class="toggle-track"><i></i></span></button>
+  </header>
+
+  <section class="core-scene" id="core-scene" aria-label="JARVIS orbital intelligence core">
+    <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+    <div class="orbit-vignette"></div>
+    <div class="orbit-meta meta-top"><span>PACK INTELLIGENCE</span><i></i><span id="core-state">STANDBY</span></div>
+    <div class="core-center">
+      <div class="core-halo"></div>
+      <div class="core-emblem"><span>J</span></div>
+      <div class="core-name">JARVIS</div>
+      <div class="core-subtitle" id="core-status-text">YOUR ECOSYSTEM. ONE INTELLIGENCE.</div>
+    </div>
+    <div class="orbit-meta meta-bottom"><span>ORCHESTRATION</span><b>·</b><span>MEMORY</span><b>·</b><span>MCP FABRIC</span></div>
+  </section>
+
+  <footer class="command-dock">
+    <div class="dock-status"><span class="status-caption" id="runtime-state">PACK AI GATEWAY NOT CONNECTED</span><button class="info-button" id="info-button" type="button" aria-label="Connection information">i</button></div>
+    <form id="command-form" class="command-form">
+      <label class="sr-only" for="command-input">Talk to JARVIS</label>
+      <button class="voice-button" id="voice-button" type="button" aria-label="Voice input" title="Voice input">⌁</button>
+      <input id="command-input" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ask JARVIS anything…" disabled>
+      <button class="send-button" id="send-command" type="submit" aria-label="Send command" disabled>↑</button>
+    </form>
+    <div class="dock-foot"><span>GOVERNED BY PACK AI</span><span id="clock">--:--</span></div>
+  </footer>
+
+  <section class="response-layer" id="response-layer" aria-hidden="true">
+    <button class="response-backdrop" id="response-backdrop" type="button" aria-label="Close response"></button>
+    <article class="response-card" id="response-card" role="dialog" aria-modal="true" aria-labelledby="response-title">
+      <div class="response-top"><div class="response-brand"><span class="response-mark">J</span><div><b>JARVIS</b><small id="response-kind">RESPONSE</small></div></div><button class="close-response" id="close-response" type="button" aria-label="Close response">×</button></div>
+      <div class="response-content" id="response-content" aria-live="polite">
+        <div class="response-eyebrow">INTELLIGENCE OUTPUT</div><h2 id="response-title">How can I help?</h2><div class="response-body" id="response-body"></div>
       </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div class="crumb"><span>PACK AI</span><i>/</i><b>JARVIS COMMAND</b></div>
-        <div class="top-actions"><span class="local-time" id="clock">--:--:--</span><span class="avatar">AK</span></div>
-      </header>
-
-      <section class="welcome-row">
-        <div><div class="eyebrow"><span class="live-pulse"></span> INTELLIGENCE INTERFACE</div><h1>Good evening<span class="gold">.</span></h1><p class="subhead">Your ecosystem, one intelligence.</p></div>
-        <div class="mode-control"><div><span class="eyebrow">OPERATING PERSONALITY</span><b id="mode-name">Approval</b></div><button id="mode-toggle" class="switch" role="switch" aria-checked="false" aria-label="Toggle JARVIS operating personality"><span></span></button></div>
-      </section>
-
-      <section class="dashboard-grid">
-        <section class="core-panel panel">
-          <div class="panel-heading"><div><span class="eyebrow">CENTRAL INTELLIGENCE</span><h2>JARVIS Core</h2></div><span class="tag" id="core-state">STANDBY</span></div>
-          <div class="orbital-stage" id="orbital-stage">
-            <canvas id="orbit-canvas" aria-label="Animated orbital intelligence visualization"></canvas>
-            <div class="core-readout"><div class="core-ring"><span class="core-letter">J</span></div><span class="core-caption">PACK INTELLIGENCE</span><span class="core-status"><i></i> <b id="core-status-text">AWAITING CONNECTION</b></span></div>
-            <div class="orbit-label label-top">ORCHESTRATION <b>—</b></div><div class="orbit-label label-left">MEMORY <b>—</b></div><div class="orbit-label label-right">MCP FABRIC <b>—</b></div><div class="orbit-label label-bottom">DEVICE NETWORK <b>—</b></div>
-          </div>
-          <div class="core-footer"><div><small>RUNTIME</small><b id="runtime-state">Not connected</b></div><div><small>ACTIVE MODELS</small><b id="model-count">—</b></div><div><small>REGISTERED TOOLS</small><b id="tool-count">—</b></div></div>
-        </section>
-
-        <aside class="side-stack">
-          <section class="panel status-panel"><div class="panel-heading"><div><span class="eyebrow">ECOSYSTEM HEALTH</span><h2>System status</h2></div><span class="status-dot muted"></span></div>
-            <div class="health-score"><span class="health-number">—</span><span><b>Awaiting telemetry</b><small>Connect the Pack AI gateway to load live health.</small></span></div>
-            <div class="health-line"><span>Orchestrator</span><b class="unknown">UNKNOWN</b></div><div class="health-line"><span>MCP services</span><b class="unknown">UNKNOWN</b></div><div class="health-line"><span>Model runtime</span><b class="unknown">UNKNOWN</b></div>
-          </section>
-          <section class="panel quick-panel"><div class="panel-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2>Control surface</h2></div></div>
-            <button class="quick-action" data-command="Show the current Pack AI ecosystem status"><span class="quick-icon">⌁</span><span><b>System overview</b><small>Inspect registered services</small></span><span class="arrow">↗</span></button>
-            <button class="quick-action" data-command="List registered Android devices and their connection state"><span class="quick-icon">▣</span><span><b>Device inventory</b><small>Review connected devices</small></span><span class="arrow">↗</span></button>
-            <button class="quick-action" data-command="Show recent JARVIS execution activity"><span class="quick-icon">≋</span><span><b>Execution activity</b><small>Review recent operations</small></span><span class="arrow">↗</span></button>
-          </section>
-        </aside>
-      </section>
-
-      <section class="lower-grid">
-        <section class="panel command-panel"><div class="panel-heading"><div><span class="eyebrow">NATURAL LANGUAGE CONTROL</span><h2>Talk to JARVIS</h2></div><span class="secure-label">⌑ GOVERNED EXECUTION</span></div>
-          <form id="command-form" class="command-form"><label class="sr-only" for="command-input">Command for JARVIS</label><input id="command-input" type="text" autocomplete="off" placeholder="Ask JARVIS to inspect, explain or operate your ecosystem…" disabled><button id="send-command" type="submit" disabled>Send <span>↗</span></button></form>
-          <div class="command-hint" id="command-hint">Connect a verified Pack AI gateway in <a href="#settings" data-view="settings">Settings</a> to enable live commands.</div>
-        </section>
-        <section class="panel activity-panel"><div class="panel-heading"><div><span class="eyebrow">LIVE OPERATIONS</span><h2>Recent activity</h2></div><span class="tag">LIVE FEED</span></div><div id="activity-list" class="activity-list"><div class="empty-state"><span>◌</span><b>No live events yet</b><small>Execution events will appear when the gateway is connected.</small></div></div></section>
-      </section>
-      <footer class="footer"><span>JARVIS <i>•</i> PACK AI ECOSYSTEM</span><span>INTERFACE BUILD 0.1 <i>•</i> LIVE DATA NOT CONNECTED</span></footer>
-    </main>
-  </div>
+      <div class="response-bottom"><span><i></i> PACK AI ORCHESTRATOR</span><span id="response-time"></span></div>
+    </article>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="assets/js/jarvis.js"></script>
+</main>
+<script type="module" src="assets/js/jarvis.js"></script>
 </body>
 </html>
